@@ -47,7 +47,9 @@ function run(grid) {
 }
 
 function variant(card, variants) {
-  return variants.find((name) => card.classes.has(name));
+  const assigned = variants.filter((name) => card.classes.has(name));
+  assert.equal(assigned.length, 1, `Expected one variant, found ${assigned.join(', ')}`);
+  return assigned[0];
 }
 
 test('filtered grids deal the first variants to visible cards and skip hidden cards', () => {
